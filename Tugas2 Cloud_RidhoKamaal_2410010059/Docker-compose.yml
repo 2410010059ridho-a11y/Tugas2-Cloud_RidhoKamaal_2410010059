@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: tugas2-php-app
+    ports:
+      - "8082:80"
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - mysql
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    container_name: tugas2-mysql-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: tugas2db
+      MYSQL_USER: ridho
+      MYSQL_PASSWORD: ridho123
+    ports:
+      - "33067:3306"
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: tugas2-phpmyadmin
+    restart: always
+    ports:
+      - "8083:80"
+    environment:
+      PMA_HOST: mysql
+      MYSQL_ROOT_PASSWORD: root123
+    depends_on:
+      - mysql
